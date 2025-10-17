@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Recetas</title>
+
+    <script src="auth.js"></script>
+    <script>
+        // Redirigir según el estado de autenticación
+        document.addEventListener('DOMContentLoaded', function() {
+            if (auth.currentUser) {
+                // Usuario logueado - ir al dashboard
+                if (auth.currentUser.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'user-dashboard.html';
+                }
+            } else {
+                // Usuario no logueado - mostrar versión básica
+                window.location.href = 'recipe-generator.html';
+            }
+        });
+    </script>
+</head>
+<body>
+     <img src="img/mahanaym.png" alt="mahanaym" class="logo">
+    <p>Redirigiendo...</p>
+</body>
+</html>
